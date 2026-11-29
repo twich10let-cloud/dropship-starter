@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { node: [18, 20, 22] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}" }
+      - run: node --check server.js
+      - name: Smoke test
+        run: |
+          PORT=3000 node server.js & sleep 1
+          curl -fs localhost:3000/ > /dev/null
+          curl -fs localhost:3000/api/products | grep -q basic-black
+          curl -fs -X POST -H 'Content-Type: application/json' localhost:3000/api/order \
+            -d '{"items":[{"id":"basic-black","size":"M","qty":2,"price":1}],"payment":"cod","customer":{"name":"CI","phone":"+15551234567","city":"NYC","branch":"1 Main St"}}' \
+            | grep -q '"total":24'

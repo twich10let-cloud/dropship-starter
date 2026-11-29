@@ -1,8 +1,8 @@
 [
-  { "id": "basic-white", "name": "Базова футболка біла", "color": "#f4f4f4", "price": 299, "cost": 150, "sizes": ["S", "M", "L", "XL", "XXL"], "supplier": "", "image": "" },
-  { "id": "basic-black", "name": "Базова футболка чорна", "color": "#1d1d1f", "price": 299, "cost": 150, "sizes": ["S", "M", "L", "XL", "XXL"], "supplier": "", "image": "" },
-  { "id": "oversize-grey", "name": "Оверсайз футболка сіра", "color": "#9a9ca1", "price": 449, "cost": 230, "sizes": ["M", "L", "XL"], "supplier": "", "image": "" },
-  { "id": "oversize-beige", "name": "Оверсайз футболка бежева", "color": "#d9c7a7", "price": 449, "cost": 230, "sizes": ["M", "L", "XL"], "supplier": "", "image": "" },
-  { "id": "sport-navy", "name": "Спортивна футболка темно-синя", "color": "#22315a", "price": 349, "cost": 170, "sizes": ["S", "M", "L", "XL"], "supplier": "", "image": "" },
-  { "id": "kids-yellow", "name": "Дитяча футболка жовта", "color": "#f2c94c", "price": 199, "cost": 90, "sizes": ["98", "110", "122", "134"], "supplier": "", "image": "" }
+  {"id": "basic-white", "name": "Basic Tee — White", "color": "#f4f4f4", "price": 12, "cost": 5, "sizes": ["S", "M", "L", "XL", "XXL"], "supplier": "", "image": ""},
+  {"id": "basic-black", "name": "Basic Tee — Black", "color": "#1d1d1f", "price": 12, "cost": 5, "sizes": ["S", "M", "L", "XL", "XXL"], "supplier": "", "image": ""},
+  {"id": "oversize-grey", "name": "Oversized Tee — Grey", "color": "#9a9ca1", "price": 18, "cost": 8, "sizes": ["M", "L", "XL"], "supplier": "", "image": ""},
+  {"id": "oversize-beige", "name": "Oversized Tee — Sand", "color": "#d9c7a7", "price": 18, "cost": 8, "sizes": ["M", "L", "XL"], "supplier": "", "image": ""},
+  {"id": "sport-navy", "name": "Sport Tee — Navy", "color": "#22315a", "price": 15, "cost": 6, "sizes": ["S", "M", "L", "XL", "XXL"], "supplier": "", "image": ""},
+  {"id": "kids-yellow", "name": "Kids Tee — Sunny", "color": "#f2c94c", "price": 9, "cost": 3, "sizes": ["4Y", "6Y", "8Y", "10Y"], "supplier": "", "image": ""}
 ]

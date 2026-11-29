@@ -1,29 +1,29 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Дякуємо за замовлення — TeeDrop</title>
+<title>Thank you for your order — TeeDrop</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top"><div class="wrap top-row"><a class="logo" href="/">Tee<span>Drop</span></a></div></header>
 <main class="thanks">
-  <h1>Дякуємо! 🎉</h1>
-  <p id="msg" class="muted">Перевіряємо замовлення…</p>
-  <a class="btn" href="/">Повернутися до магазину</a>
+  <h1>Thank you! 🎉</h1>
+  <p id="msg" class="muted">Checking your order…</p>
+  <a class="btn" href="/">Back to store</a>
 </main>
 <script>
   const id = new URLSearchParams(location.search).get('order');
   const msg = document.getElementById('msg');
   const text = {
-    paid: 'Оплату отримано. Ми відправимо замовлення протягом 1–2 днів і надішлемо ТТН.',
-    new_cod: 'Замовлення прийнято. Менеджер зателефонує для підтвердження. Оплата — при отриманні на Новій Пошті.',
-    awaiting_payment: 'Очікуємо підтвердження оплати від банку. Оновіть сторінку за хвилину.',
+    paid: 'Payment received. We will ship within 1–2 days and send you a tracking number.',
+    new_cod: 'Order placed. We will call you to confirm. You pay on delivery.',
+    awaiting_payment: 'Waiting for the bank to confirm payment. Refresh in a minute.',
   };
-  if (!id) msg.textContent = 'Замовлення не знайдено.';
+  if (!id) msg.textContent = 'Order not found.';
   else fetch('/api/order-status?id=' + encodeURIComponent(id)).then(r => r.json()).then(o => {
-    msg.textContent = o.id ? `Замовлення ${o.id} на ${o.total} грн. ` + (text[o.status] || 'Оплата не пройшла. Зв’яжіться з нами.') : 'Замовлення не знайдено.';
+    msg.textContent = o.id ? `Order ${o.id}, total $${o.total}. ` + (text[o.status] || 'Payment failed. Please contact us.') : 'Order not found.';
   });
 </script>
 </body>

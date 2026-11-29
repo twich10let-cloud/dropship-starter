@@ -7,7 +7,10 @@ One `node server.js`. No framework, no database, no build step.
 
 ![Node](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
+![CI](https://github.com/twich10let-cloud/dropship-starter/actions/workflows/ci.yml/badge.svg)
 ![License](https://img.shields.io/badge/license-MIT-blue)
+
+<img src="docs/screenshot.png" alt="Storefront screenshot" width="800">
 
 </div>
 
@@ -34,6 +37,7 @@ node server.js         # → http://localhost:3000
 | `SHOP_NAME` | Store name |
 | `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | Order notifications |
 | `MONO_TOKEN` | Enables card payments (optional) |
+| `CURRENCY` | Symbol in Telegram messages, default `$` |
 | `PORT` | Default `3000` |
 
 ## 🗂 Structure
@@ -43,7 +47,7 @@ products.json   # your catalog: price, cost, sizes, supplier
 public/         # storefront (HTML/CSS/vanilla JS)
 ```
 
-The demo storefront is in Ukrainian with Nova Poshta delivery. Translate `public/index.html` to rebrand it for any market.
+Rebrand by editing `public/index.html` and `public/style.css`. Card payments via monobank charge in UAH; PRs adding Stripe/PayPal are welcome.
 
 ## 🤝 Contributing
 PRs welcome: i18n, new payment providers, themes. ⭐ Star the repo if it saved you time!

@@ -1,5 +1,5 @@
 const $ = (s) => document.querySelector(s);
-const fmt = (n) => n.toLocaleString('uk-UA') + ' грн';
+const fmt = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
 let products = [];
 let cart = JSON.parse(localStorage.getItem('cart') || '[]');
 
@@ -21,7 +21,7 @@ function renderGrid() {
       <div class="sizes" data-id="${p.id}">
         ${p.sizes.map((s, i) => `<button type="button" class="size${i === 0 ? ' on' : ''}" data-size="${esc(s)}">${esc(s)}</button>`).join('')}
       </div>
-      <button class="btn wide add" data-id="${p.id}">У кошик</button>
+      <button class="btn wide add" data-id="${p.id}">Add to cart</button>
     </article>`).join('');
 }
 
@@ -37,11 +37,11 @@ function renderCart() {
   $('#cartItems').innerHTML = lines.length ? lines.map((l, i) => `
     <div class="line">
       <div class="mini">${shirt(l.p.color)}</div>
-      <div class="info"><b>${esc(l.p.name)}</b><span>Розмір ${esc(l.size)} · ${fmt(l.p.price)}</span></div>
+      <div class="info"><b>${esc(l.p.name)}</b><span>Size ${esc(l.size)} · ${fmt(l.p.price)}</span></div>
       <div class="qty">
         <button data-i="${i}" data-d="-1">−</button><span>${l.qty}</span><button data-i="${i}" data-d="1">+</button>
       </div>
-    </div>`).join('') : '<p class="muted">Кошик порожній</p>';
+    </div>`).join('') : '<p class="muted">Your cart is empty</p>';
   $('#checkout').style.display = lines.length ? '' : 'none';
 }
 
@@ -61,8 +61,8 @@ document.addEventListener('click', (e) => {
     const ex = cart.find((c) => c.id === id && c.size === sel);
     ex ? ex.qty++ : cart.push({ id, size: sel, qty: 1 });
     saveCart();
-    add.textContent = 'Додано ✓';
-    setTimeout(() => (add.textContent = 'У кошик'), 900);
+    add.textContent = 'Added ✓';
+    setTimeout(() => (add.textContent = 'Add to cart'), 900);
     return;
   }
   const q = e.target.closest('.qty button');
@@ -93,10 +93,10 @@ $('#checkout').onsubmit = async (e) => {
       }),
     });
     const res = await r.json();
-    if (!r.ok) throw new Error(res.error || 'Помилка');
+    if (!r.ok) throw new Error(res.error || 'Something went wrong');
     cart = []; saveCart();
     if (res.pageUrl) {
-      // перехід на сторінку оплати monobank
+      // redirect to the payment page
       location.href = res.pageUrl;
     } else {
       location.href = '/thanks.html?order=' + encodeURIComponent(res.orderId);
@@ -109,4 +109,4 @@ $('#checkout').onsubmit = async (e) => {
 
 $('#year').textContent = new Date().getFullYear();
 fetch('/api/products').then((r) => r.json()).then((p) => { products = p; renderGrid(); renderCart(); })
-  .catch(() => ($('#grid').innerHTML = '<p class="err">Не вдалося завантажити каталог</p>'));
+  .catch(() => ($('#grid').innerHTML = '<p class="err">Could not load the catalog</p>'));
