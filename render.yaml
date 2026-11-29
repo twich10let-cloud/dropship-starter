@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: dropship-starter
+    runtime: node
+    rootDir: .
+    buildCommand: "echo no build"
+    startCommand: node server.js
+    plan: free
+    envVars:
+      - key: SHOP_NAME
+        value: TeeDrop
+      - key: MONO_TOKEN
+        sync: false
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false

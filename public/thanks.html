@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дякуємо за замовлення — TeeDrop</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap top-row"><a class="logo" href="/">Tee<span>Drop</span></a></div></header>
+<main class="thanks">
+  <h1>Дякуємо! 🎉</h1>
+  <p id="msg" class="muted">Перевіряємо замовлення…</p>
+  <a class="btn" href="/">Повернутися до магазину</a>
+</main>
+<script>
+  const id = new URLSearchParams(location.search).get('order');
+  const msg = document.getElementById('msg');
+  const text = {
+    paid: 'Оплату отримано. Ми відправимо замовлення протягом 1–2 днів і надішлемо ТТН.',
+    new_cod: 'Замовлення прийнято. Менеджер зателефонує для підтвердження. Оплата — при отриманні на Новій Пошті.',
+    awaiting_payment: 'Очікуємо підтвердження оплати від банку. Оновіть сторінку за хвилину.',
+  };
+  if (!id) msg.textContent = 'Замовлення не знайдено.';
+  else fetch('/api/order-status?id=' + encodeURIComponent(id)).then(r => r.json()).then(o => {
+    msg.textContent = o.id ? `Замовлення ${o.id} на ${o.total} грн. ` + (text[o.status] || 'Оплата не пройшла. Зв’яжіться з нами.') : 'Замовлення не знайдено.';
+  });
+</script>
+</body>
+</html>

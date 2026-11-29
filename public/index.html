@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TeeDrop — недорогі футболки з доставкою по Україні</title>
+<meta name="description" content="Базові та оверсайз футболки від 199 грн. Доставка Новою Поштою, оплата карткою або при отриманні.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="/">Tee<span>Drop</span></a>
+    <button class="cart-btn" id="openCart" aria-label="Кошик">Кошик <b id="cartCount">0</b></button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Футболки, які хочеться носити щодня</h1>
+    <p>100% бавовна · від 199 грн · відправка 1–2 дні Новою Поштою · оплата при отриманні</p>
+    <a class="btn" href="#catalog">До каталогу</a>
+  </div>
+</section>
+
+<main class="wrap" id="catalog">
+  <h2>Каталог</h2>
+  <div class="grid" id="grid"><p class="muted">Завантаження…</p></div>
+</main>
+
+<section class="wrap perks">
+  <div><b>🚚 Доставка</b><span>Нова Пошта по всій Україні, 1–3 дні</span></div>
+  <div><b>💳 Оплата</b><span>Оплата при отриманні на Новій Пошті</span></div>
+  <div><b>↩️ Обмін</b><span>14 днів на обмін розміру</span></div>
+</section>
+
+<footer class="wrap foot">© <span id="year"></span> TeeDrop · Питання: <a href="tel:+380000000000">+380 00 000 00 00</a></footer>
+
+<!-- Кошик -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-panel">
+    <div class="drawer-head"><h3>Кошик</h3><button class="x" id="closeCart" aria-label="Закрити">×</button></div>
+    <div id="cartItems"></div>
+    <div class="total">Разом: <b id="cartTotal">0 грн</b></div>
+
+    <form id="checkout" class="checkout">
+      <h3>Оформлення</h3>
+      <input name="name" placeholder="Прізвище та ім’я" required>
+      <input name="phone" type="tel" placeholder="+380 XX XXX XX XX" required>
+      <input name="city" placeholder="Місто" required>
+      <input name="branch" placeholder="Відділення / поштомат Нової Пошти" required>
+      <textarea name="comment" rows="2" placeholder="Коментар (необов’язково)"></textarea>
+      <fieldset>
+        <label><input type="radio" name="payment" value="cod" checked> Оплата при отриманні (накладений платіж)</label>
+      </fieldset>
+      <p class="err" id="err"></p>
+      <button class="btn wide" type="submit" id="payBtn">Оформити замовлення</button>
+    </form>
+  </div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+[
+  { "id": "basic-white", "name": "Базова футболка біла", "color": "#f4f4f4", "price": 299, "cost": 150, "sizes": ["S", "M", "L", "XL", "XXL"], "supplier": "", "image": "" },
+  { "id": "basic-black", "name": "Базова футболка чорна", "color": "#1d1d1f", "price": 299, "cost": 150, "sizes": ["S", "M", "L", "XL", "XXL"], "supplier": "", "image": "" },
+  { "id": "oversize-grey", "name": "Оверсайз футболка сіра", "color": "#9a9ca1", "price": 449, "cost": 230, "sizes": ["M", "L", "XL"], "supplier": "", "image": "" },
+  { "id": "oversize-beige", "name": "Оверсайз футболка бежева", "color": "#d9c7a7", "price": 449, "cost": 230, "sizes": ["M", "L", "XL"], "supplier": "", "image": "" },
+  { "id": "sport-navy", "name": "Спортивна футболка темно-синя", "color": "#22315a", "price": 349, "cost": 170, "sizes": ["S", "M", "L", "XL"], "supplier": "", "image": "" },
+  { "id": "kids-yellow", "name": "Дитяча футболка жовта", "color": "#f2c94c", "price": 199, "cost": 90, "sizes": ["98", "110", "122", "134"], "supplier": "", "image": "" }
+]
